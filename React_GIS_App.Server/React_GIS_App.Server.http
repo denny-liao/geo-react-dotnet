@@ -1,0 +1,6 @@
+@React_GIS_App.Server_HostAddress = http://localhost:5048
+
+GET {{React_GIS_App.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

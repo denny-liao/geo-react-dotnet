@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="react_gis_app.client/react_gis_app.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="React_GIS_App.Server/React_GIS_App.Server.csproj" />
+</Solution>
