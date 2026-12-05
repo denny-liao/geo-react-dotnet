@@ -4,3 +4,5 @@ GET {{React_GIS_App.Server_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+GET {{React_GIS_App.Server_HostAddress}}/api/gis/
+Accept: application/json
