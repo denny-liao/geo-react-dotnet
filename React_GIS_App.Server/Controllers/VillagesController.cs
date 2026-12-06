@@ -27,7 +27,9 @@ public class VillagesController : ControllerBase
                 v.Villcode,
                 v.Townname,
                 v.Villname,
-                v.Geom
+                v.Geom,
+                v.AreaKm2,
+                v.Store711Count
             })
             .ToListAsync();
 
@@ -41,7 +43,9 @@ public class VillagesController : ControllerBase
             {
                 { "villcode", v.Villcode },
                 { "townname", v.Townname },
-                { "villname", v.Villname }
+                { "villname", v.Villname },
+                { "areaKm2", v.AreaKm2 ?? 0 },
+                { "store711Count", v.Store711Count }
             };
 
             featureCollection.Add(new Feature(v.Geom, attributes));

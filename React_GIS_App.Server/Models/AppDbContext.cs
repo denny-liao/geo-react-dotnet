@@ -11,6 +11,8 @@ public partial class AppDbContext : DbContext
     {
     }
 
+    public virtual DbSet<ConvenienceStore> ConvenienceStores { get; set; }
+
     public virtual DbSet<Village> Villages { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -18,6 +20,31 @@ public partial class AppDbContext : DbContext
         modelBuilder
             .HasPostgresExtension("postgis")
             .HasPostgresExtension("topology", "postgis_topology");
+
+        modelBuilder.Entity<ConvenienceStore>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("convenience_stores_pkey");
+
+            entity.ToTable("convenience_stores");
+
+            entity.HasIndex(e => e.Geom, "convenience_stores_geom_geom_idx").HasMethod("gist");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Address)
+                .HasColumnType("character varying")
+                .HasColumnName("address");
+            entity.Property(e => e.Brand)
+                .HasColumnType("character varying")
+                .HasColumnName("brand");
+            entity.Property(e => e.Geom)
+                .HasColumnType("geometry(Point,4326)")
+                .HasColumnName("geom");
+            entity.Property(e => e.Lat).HasColumnName("lat");
+            entity.Property(e => e.Lon).HasColumnName("lon");
+            entity.Property(e => e.StoreName)
+                .HasColumnType("character varying")
+                .HasColumnName("store_name");
+        });
 
         modelBuilder.Entity<Village>(entity =>
         {
@@ -28,6 +55,7 @@ public partial class AppDbContext : DbContext
             entity.HasIndex(e => e.Geom, "villages_geom_geom_idx").HasMethod("gist");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AreaKm2).HasColumnName("area_km2");
             entity.Property(e => e.Countycode)
                 .HasColumnType("character varying")
                 .HasColumnName("countycode");
@@ -43,6 +71,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Note)
                 .HasColumnType("character varying")
                 .HasColumnName("note");
+            entity.Property(e => e.Store711Count)
+                .HasDefaultValue(0)
+                .HasColumnName("store_711_count");
             entity.Property(e => e.Towncode)
                 .HasColumnType("character varying")
                 .HasColumnName("towncode");

@@ -29,4 +29,8 @@ public partial class Village
     public string? Note { get; set; }
 
     public Geometry? Geom { get; set; }
+
+    public double? AreaKm2 { get; set; }
+
+    public int? Store711Count { get; set; }
 }
