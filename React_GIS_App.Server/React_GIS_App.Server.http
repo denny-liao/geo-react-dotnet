@@ -7,5 +7,10 @@ Accept: application/json
 GET {{React_GIS_App.Server_HostAddress}}/api/gis/
 Accept: application/json
 ###
+
+GET {{React_GIS_App.Server_HostAddress}}/api/villages/kaohsiung/
+Accept: application/json
+
+###
 GET {{React_GIS_App.Server_HostAddress}}/api/stores/
 Accept: application/json
