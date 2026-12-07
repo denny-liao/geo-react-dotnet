@@ -61,17 +61,17 @@ function App() {
                             7-11 門市數量：${store711Count}`, { sticky: true });
                             // 滑鼠移入高亮邊框、移出恢復原狀
                             layer.on({
-                                tooltipopen: (e) => {
+                                mouseover: (e) => {
                                     const target = e.target;
                                         target.setStyle({
                                             weight: 3,
                                             color: '#1e293b',
                                             fillOpacity: 0.85
                                         });
-                                        target.bringToFront();
+                                        {/* target.bringToFront(); */}
                                     }
                                 ,
-                                tooltipclose: (e) => {
+                                mouseout: (e) => {
                                     const target = e.target;
                                     target.setStyle(villageStyle(feature));
                                 },
@@ -97,7 +97,7 @@ function App() {
                             const { storeName, address } = feature.properties;
                             layer.bindTooltip(`<b>7-11 ${storeName}</b><br/>${address}`);
                         }}
-                     />}
+                        />}
                 </LayersControl.Overlay>
             </LayersControl>
         </MapContainer>
